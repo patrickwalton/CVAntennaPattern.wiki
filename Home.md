@@ -43,14 +43,22 @@ Due to issues with position estimation, the position at each step is assumed to 
 As mentioned above, the current implementation has issues with pose recovery. When testing on the Sundial.mp4 sample video, camera frame y-axis stays mostly down (into the plot frame), but rotation proceeds at more than twice the actual rate, causing the measurements to loop over on themselves, as shown in the plot below:
 
 ![Antenna Pattern Plot. Signal power data paired with sample video pose.](https://image.ibb.co/iBfcUH/Antenna_Pattern.jpg)
+
 The point tracking video corresponding to this plot can be found [here](https://www.youtube.com/watch?v=oWSpFDkQh-8).
 
 When testing on the sample videos captured in conjunction with antenna signal power measurement, the performance was further degraded, apparently by the introduction of some off-axis rotation near the beginning. After that, rotation apparently proceeds at more than twice the actual rate, but around a new axis. These results are shown below:
 
 ![Antenna Pattern Plot. Signal power paired with corresponding antenna video pose.](https://image.ibb.co/byZAic/Antenna_Pattern1.jpg)
+
 The point tracking video corresponding to this plot can be found [here](https://www.youtube.com/watch?v=FoNSbhJDK1M).
 
-The cause of these issues is unknown. The most likely explanation is that there are issues with point selection and tracking. These steps are suspect, because varying the number of tracked points produced widely variable results. A couple of possible point tracking issues follow. First, occlusion of points on the target object was mentioned above. Removal of these points reduced oscillations due to the point set gradually settling on the target object, but also caused the rate of rotation to change from accurate on average to much faster than actual. Second, barring access to a large anechoic chamber, antenna pattern is best done on a large, asphault blacktop. Under some lighting conditions, the texture of the blacktop appears to provide a large number of good corners, causing the majority of points to settle on it, see . This may be causing some issues, but removing these points consistently degraded performance. Further, Nister's 5-point algorithm, on which cv2.recoverPose is based, was tested originally in similar scenarios, such as tracking pose around a group of people standing above grass. It is possible the OpenCV implementation of Nister's 5-point algorithm, or it's Python wrapping, are reducing the algorithms' robustness. Third, handheld video capture contains a large amount of jitter. While the points appear to track with the jitter well, this may still be causing issues with the pose estimation.
+The cause of these issues is unknown. The most likely explanation is that there are issues with point selection and tracking. These steps are suspect, because varying the number of tracked points produced widely variable results. A couple of possible point tracking issues follow. 
+
+First, occlusion of points on the target object was mentioned above. Removal of these points reduced oscillations due to the point set gradually settling on the target object, but also caused the rate of rotation to change from accurate on average to much faster than actual. 
+
+Second, barring access to a large anechoic chamber, antenna pattern is best done on a large, asphault blacktop. Under some lighting conditions, the texture of the blacktop appears to provide a large number of good corners, causing the majority of points to settle on it (see the videos linked above). This may be causing some issues, but removing these points consistently degraded performance. Further, Nister's 5-point algorithm, on which cv2.recoverPose is based, was tested originally in similar scenarios, such as tracking pose around a group of people standing above grass. It is possible the OpenCV implementation of Nister's 5-point algorithm, or it's Python wrapping, are reducing the algorithms' robustness. 
+
+Third, handheld video capture contains a large amount of jitter. While the points appear to track with the jitter well, this may still be causing issues with the pose estimation.
 
 ### Signal Power Measurement
 Signal power measurement functions properly, but the current integration method introduces a few inaccuracies. 
