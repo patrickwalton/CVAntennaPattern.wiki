@@ -22,9 +22,14 @@ After calibration (only done if no camera matrix is provided), Project.py manage
 The Tracker object also initializes a Pose object and updates it with each time step. On initialization, the Pose object sets a starting position and rotation. The starting position is assumed to be 20 "pixels" from the object. The starting rotation is the transformation between the world coordinate frame, with x and y horizontal, and z vertical, and the camera coordinate frame, where z is out of the camera frame, x is to the right, and y is down. At each step, the Pose object uses the tracked points to find the new rotation and translation using cv2.findEssentialMat and cv2.recoverPose. These are combined into a homogeneous transformation matrix as [R | t] with [0 0 0 1] concatenated as a fourth column.
 
 ### Signal Power Measurement
-Currently, the Power object reads in a CSV of signal power values. To collect these values, add an RTL-SDR to the USB-drive of your device and run the following in Linux Command Line: `rtl_power -f 914:5M:915.5M:10k -g -10 -i 1s -e 30s antenna.csv`
+Currently, the Power object reads in a CSV of signal power values. To collect these values, insert an RTL-SDR to the USB-drive of your device, install rtl-sdr, and run the following in Linux Command Line:
+`rtl_power -f 914.5M:915.5M:10k -g -10 -i 1s -e 30s antenna.csv`
+Replace 914.5M:915.5M:10k with the bandwidth and sampling bin size matching your antenna. This function integrates power from 1 second samples for 30 seconds with low gain.
+
+On initialization, the power object reads the CSV with power values, converts the power values to be relative, down from the max value, and stores them in a NumPy array.
 
 ### Data Integration
+Since plotting is currently handled by the Pose object, this object handles the integration of the power and pose values.
 
 ## Results and Limitations
 Issues with recoverPose
