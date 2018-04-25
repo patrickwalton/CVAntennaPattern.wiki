@@ -23,7 +23,9 @@ The Tracker object also initializes a Pose object and updates it with each time 
 
 ### Signal Power Measurement
 Currently, the Power object reads in a CSV of signal power values. To collect these values, insert an RTL-SDR to the USB-drive of your device, install rtl-sdr, and run the following in Linux Command Line:
+
 `rtl_power -f 914.5M:915.5M:10k -g -10 -i 1s -e 30s antenna.csv`
+
 Replace 914.5M:915.5M:10k with the bandwidth and sampling bin size matching your antenna. This function integrates power from 1 second samples for 30 seconds with low gain.
 
 On initialization, the power object reads the CSV with power values, converts the power values to be relative, down from the max value, and stores them in a NumPy array.
