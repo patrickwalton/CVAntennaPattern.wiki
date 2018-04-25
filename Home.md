@@ -42,6 +42,7 @@ As mentioned above, the current implementation has issues with pose recovery. Wh
 
 ![Antenna Pattern Plot. Signal power data paired with sample video pose.](https://ibb.co/fUcP9H)
 
+![](https://image.ibb.co/iBfcUH/Antenna_Pattern.jpg)
 
 ## Alternate Methods
 
