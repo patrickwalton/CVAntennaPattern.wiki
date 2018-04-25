@@ -31,7 +31,7 @@ Replace 914.5M:915.5M:10k with the bandwidth and sampling bin size matching your
 On initialization, the power object reads the CSV with power values, converts the power values to be relative, down from the max value, and stores them in a NumPy array.
 
 ### Data Integration
-Since plotting is currently handled by the Pose object, this object handles the integration of the power and pose values.
+Since plotting is currently handled by the Pose object, this object handles the integration of the power and pose values internally. The Pose.draw() creates a plot frame with the R-G-B lines corresponding to the X-Y-Z axes of the camera frame, transformed into the world frame. At each step, these axes are multiplied by the homogeneous transformation matrix resulting from the pose recovery at that step
 
 ## Results and Limitations
 Issues with recoverPose
