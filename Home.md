@@ -19,7 +19,7 @@ This repository uses OpenCV's calib3d module for pose recovery, rtl-sdr for meas
 ### Pose Recovery
 After calibration (only done if no camera matrix is provided), `Project.py` manages the input video, initializing a tracker object and updating it with each step. The Tracker object returns the input video frame, with tracked points and their optic flow added. On initialization, the Tracker object, finds tracking points using OpenCV's Harris Corner Detector, `cv2.goodFeaturesToTrack`, and creates a corresponding list of Point objects. Due to occlusion while circling around the antenna, points on the antenna remained stationary, at the edge of the antenna, when they should have traveled. To mitigate this, a mask is used with `cv2.goodFeaturesToTrack` to prevent points from being selected at the center of the image. At each step, the Tracker object finds these points in the next frame, using `cv2.calcOpticalFlowPyrLK`. Points that left the frame or entered the center are replaced, again using `cv2.goodFeaturesToTrack`.
 
-The Tracker object also initializes a Pose object and updates it with each time step. On initialization, the Pose object sets a starting position and rotation. The starting position is assumed to be 20 "pixels" from the object. The starting rotation is the transformation between the world coordinate frame, with x and y horizontal, and z vertical, and the camera coordinate frame, where z is out of the camera frame, x is to the right, and y is down. At each step, the Pose object uses the tracked points to find the new rotation and translation using `cv2.findEssentialMat` and `cv2.recoverPose`. These are combined into a homogeneous transformation matrix as [R | t] with [0 0 0 1] concatenated as a fourth column.
+The Tracker object also initializes a Pose object and updates it with each time step. On initialization, the Pose object sets a starting position and rotation. The starting position is assumed to be 20 "pixels" from the object. The starting rotation is the transformation between the world coordinate frame, with x and y horizontal, and z vertical, and the camera coordinate frame, where z is out of the camera frame, x is to the right, and y is down. At each step, the Pose object uses the tracked points to find the new rotation and translation using `cv2.findEssentialMat` and `cv2.recoverPose`. These are combined into a homogeneous transformation matrix as [R | t] with `[0, 0, 0, 1]` concatenated as a fourth row.
 
 ### Signal Power Measurement
 Currently, the Power object reads in a CSV of signal power values. To collect these values, insert an RTL-SDR to the USB-drive of your device, install rtl-sdr, and run the following in Linux Command Line:
@@ -31,10 +31,13 @@ Replace 914.5M:915.5M:10k with the bandwidth and sampling bin size matching your
 On initialization, the power object reads the CSV with power values, converts the power values to be relative, down from the max value, and stores them in a NumPy array.
 
 ### Data Integration
-Since plotting is currently handled by the Pose object, this object handles the integration of the power and pose values internally. `Pose.draw()` creates a plot frame with the R-G-B lines corresponding to the X-Y-Z axes of the camera frame, transformed into the world frame. At each step, these axes are multiplied by the homogeneous transformation matrix resulting from the pose recovery at that step
+Since plotting is currently handled by the Pose object, this object handles the integration of the power and pose values internally. `Pose.draw()` creates a plot frame with the R-G-B lines corresponding to the X-Y-Z axes of the camera frame, transformed into the world frame. World frame X-Y axes and signal power dB scales are added to this plot. At each step, the camera frame axes are multiplied by the homogeneous transformation matrix resulting from the pose recovery at that step to help the user visualize the estimated pose. 
+
+Due to issues with position estimation, the position at each step is assumed to be `[0, 0, 0].T`. 
 
 ## Results and Limitations
 Issues with recoverPose
+Due to issues with position estimation
 
 ## Alternate Methods
 
