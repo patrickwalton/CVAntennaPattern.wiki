@@ -68,11 +68,10 @@ First, unless the user walks in a perfect circle around the antenna, errors will
 Second, the handheld video feed may not be pointed completely horizontally. This shortens the projection of the x and z axes onto the world frame plot. Since the z axis is used to integrate the power measurement, this leads to about -1dB of error in the plotted measurement, although the actual measurement is not affected.
 
 ## Alternate Methods
+Several alternate methods of pose recovery have been tested, but none offered significant improvements. These, as well as potential future methods to try, are described below.
 
-### Attempted Alternate Methods
-Mark's method
-Kalman Filtering
+It may be that the issue is with the points being tracked. Kalman filtering was applied, but degraded performance, since point motion due to jitter is fairly non-deterministic. It may be more effective to improve point selection and tracking by using a better algorithm, such as ORB.
 
-### Future Work
-Better tracking
-Fix Python recoverPose
+Rotation could be extracted from `cv2.findHomography` and `cv2.decomposeHomographyMat` by masking point selection to only include the near-planar background. This was attempted, but results in 4 different rotations and down-selection attempts failed to provide a single rotation estimation. This may yet be a viable solution, but there was not enough time left in the project to try to resolve the selection issues.
+
+Given the success reported by Nister with the 5-point algorithm, it is likely there is an issue with OpenCV's implentation. A simpler pose recovery algorithm was attempted using `cv2.decomposeEssentialMat` and selecting rotation by testing whether the trace was less than 2.5. This did not appear to improve performance. Reimplementation of Nister's 5-point algorithm may provide better results.
