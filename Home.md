@@ -67,7 +67,7 @@ First, unless the user walks in a perfect circle around the antenna, errors will
 
 Second, the handheld video feed may not be pointed completely horizontally. This shortens the projection of the x and z axes onto the world frame plot. Since the z axis is used to integrate the power measurement, this leads to about -1dB of error in the plotted measurement, although the actual measurement is not affected.
 
-## Alternate Methods
+## Alternate Methods for Pose Recovery
 Several alternate methods of pose recovery have been tested, but none offered significant improvements. These, as well as potential future methods to try, are described below.
 
 It may be that the issue is with the points being tracked. Kalman filtering was applied, but degraded performance, since point motion due to jitter is fairly non-deterministic. It may be more effective to improve point selection and tracking by using a better algorithm, such as ORB.
