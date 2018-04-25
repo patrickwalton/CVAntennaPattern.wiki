@@ -1,6 +1,8 @@
 # CVAntennaPattern
 Contributors: Patrick Walton
 
+Additional Contributors Welcome
+
 Language: Python
 
 Package Dependencies: OpenCV 3.4, NumPy, SciPy 
@@ -36,7 +38,9 @@ Since plotting is currently handled by the Pose object, this object handles the 
 Due to issues with position estimation, the position at each step is assumed to be `[[0, 0, 0]].T`. Thus, only the rotation is applied to the camera frame axes. To integrate the power, at each step, a dot is drawn, projected in the direction of the z-axis of the camera-frame, scaled according to the power level.
 
 ## Results and Limitations
-As mentioned above, the current implementation has issues with pose recovery
+As mentioned above, the current implementation has issues with pose recovery. When testing on the Sundial.mp4 sample video, camera frame y-axis stays mostly down (into the plot frame), but rotation proceeds at twice the actual rate, causing the measurements to loop over on themselves, as shown in the plot below:
+
+![Antenna Pattern Plot. Signal power data paired with sample video pose.](https://drive.google.com/file/d/1BI_U3K3vrllj_ZSE8xKgG6a6CR7pYjSE/view?usp=sharing)
 
 ## Alternate Methods
 
