@@ -4,15 +4,15 @@ Language: Python
 Package Dependencies: OpenCV 3.4, NumPy, 
 
 ## Vision
-The vision for CVAntennaPattern is to enable antenna pattern measurement using only a smartphone. This requires a camera and a software defined radio (SDR). This currently requires pairing a smartphone with an SDR via USB, but SDR-enabled smartphones may someday be possible.
+Custom antennas are important to scientific, experimental, and hobby work when available commercial antennas lack required band and performance. ANSYS High Frequency Simulation Software (HFSS) is a popular tool for modeling performance of antenna designs, but most custom antenna developers stop there. Typical validation of the antenna performance, including the antenna pattern, requires a bulky patchwork of tools that discourage developers from doing more than relying on their HFSS results. The vision for CVAntennaPattern is to enable antenna pattern measurement using only a smartphone camera paired with a software defined radio (SDR). It is hoped that future smartphones will include SDRs, further simplifying the measurement process.
 
 ## Status Summary
 This repository extracts pose information from a video and integrates it with a sequence of radio signal power values. The repository outputs the input video with tracked points overlain and an image plot of the antenna pattern. As the program runs, it also animates the variation in pose and the corresponding plot points of the antenna pattern. To date, testing of this repository on the sample videos yields mixed results, suggesting an improved approach to recovering pose from motion is required. 
 
-This wiki covers the current methods for pose recovery, signal power measurement, and their integration to produce the antenna pattern plot. The results and limitations of these methods are described. Attempted alternate methods and future alternate methods are also suggested.
+This wiki describes the current methods for pose recovery, signal power measurement, and their integration to produce the antenna pattern plot. The results and current limitations of CVAntennaPattern are presented. Attempted alternate methods and future alternate methods are also suggested. Specific issues, those not having to do with the overriding algorithm for pose recovery, are logged in GitHub's issues section.
 
 ## Implementation
-This repository uses functions from the calib3d module of OpenCV for pose recovery, rtl-sdr for measurement of the signal power, NumPy for data management and integration, and OpenCV's drawing and display features for plotting the image.
+This repository uses OpenCV's calib3d module for pose recovery, rtl-sdr for measurement of the signal power, NumPy for data management and integration, and OpenCV's drawing and display features for plotting the image. The main file is project.py. Pose from motion is primarily handled by the tracker class, which uses the Point class to organize points and the Pose class to organize and update pose. Power collection is currently done separately, but read from CSV and managed in the Power class. Incidental to development, plotting is handled by the Pose class.
 
 ### Pose Recovery
 
@@ -20,5 +20,10 @@ This repository uses functions from the calib3d module of OpenCV for pose recove
 
 ### Data Integration
 
-## Current Limitations
-For the sample titled "Sundial.mp4", estimated pose is nearly accurate for pi radians, when the position stops changing 
+## Results and Limitations
+
+## Alternate Methods
+
+### Attempted Alternate Methods
+
+### Future Work
