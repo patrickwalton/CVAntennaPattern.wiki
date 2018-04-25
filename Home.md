@@ -40,9 +40,10 @@ Due to issues with position estimation, the position at each step is assumed to 
 ## Results and Limitations
 As mentioned above, the current implementation has issues with pose recovery. When testing on the Sundial.mp4 sample video, camera frame y-axis stays mostly down (into the plot frame), but rotation proceeds at twice the actual rate, causing the measurements to loop over on themselves, as shown in the plot below:
 
-![Antenna Pattern Plot. Signal power data paired with sample video pose.](https://ibb.co/fUcP9H)
+![Antenna Pattern Plot. Signal power data paired with sample video pose.](https://image.ibb.co/iBfcUH/Antenna_Pattern.jpg)
 
-![](https://image.ibb.co/iBfcUH/Antenna_Pattern.jpg)
+
+![Antenna Pattern Plot. Signal power paired with corresponding antenna video pose.](https://image.ibb.co/byZAic/Antenna_Pattern1.jpg)
 
 ## Alternate Methods
 
